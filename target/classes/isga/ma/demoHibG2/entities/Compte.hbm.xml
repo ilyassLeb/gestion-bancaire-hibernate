@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="isga.ma.demoHibG2.entities.Compte" table="compte">
+        <id name="numCompte" column="num_compte" type="string">
+            <generator class="assigned"/>
+        </id>
+        <discriminator column="TYPE_COMPTE" type="string"/>
+        <property name="dateCreation" column="date_creation" type="date"/>
+        <property name="solde" column="solde" type="double"/>
+        <many-to-one name="client" class="isga.ma.demoHibG2.entities.Client" column="code_client"/>
+        <set name="operations" inverse="true" cascade="all">
+            <key column="num_compte"/>
+            <one-to-many class="isga.ma.demoHibG2.entities.Operation"/>
+        </set>
+        <subclass name="isga.ma.demoHibG2.entities.CompteCourant" discriminator-value="CC">
+            <property name="decouvert" column="decouvert" type="int"/>
+        </subclass>
+        <subclass name="isga.ma.demoHibG2.entities.CompteEpargne" discriminator-value="CE">
+            <property name="tauxInteret" column="taux_interet" type="int"/>
+        </subclass>
+    </class>
+</hibernate-mapping>

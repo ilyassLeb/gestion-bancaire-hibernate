@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="isga.ma.demoHibG2.entities.Client" table="client">
+        <id name="codeClient" column="code_client" type="int">
+            <generator class="native"/>
+        </id>
+        <property name="nomClient" column="nom_client" type="string"/>
+        <property name="prenomClient" column="prenom_client" type="string"/>
+        <property name="adresseClient" column="adresse_client" type="string"/>
+        <property name="numTelClient" column="num_tel_client" type="string"/>
+        <set name="comptes" inverse="true" cascade="all">
+            <key column="code_client"/>
+            <one-to-many class="isga.ma.demoHibG2.entities.Compte"/>
+        </set>
+    </class>
+</hibernate-mapping>
